@@ -1,0 +1,50 @@
+{
+  "init": [
+    "starting a project",
+    "Check for an existing brain and project instructions. Run brain init --name NAME --prefix ID in a clean directory. Review generated files and run brain doctor."
+  ],
+  "resume": [
+    "starting any task or receiving a follow-up",
+    "Read AGENTS.md and SOUL.md. Run brain resume and verify the actual Git branch, HEAD, pending changes and checkpoint. Follow related records. Return the next authorized action."
+  ],
+  "capture": [
+    "receiving any project message or preparing an answer",
+    "Open a scoped SES with brain turn start before work. Preserve reviewed speaker text and record linked events. Before replying use brain turn finish for its DISC and verify the receipt. Follow .project-brain/TURNS.md for interruptions and read-only sessions."
+  ],
+  "checkpoint": [
+    "finishing a milestone",
+    "Record scope, result, failed or skipped checks and next action with brain checkpoint create. Run brain validate and compare the staged diff to the checkpoint."
+  ],
+  "decision": [
+    "a choice or reversal is made",
+    "Record options, rationale, actor, scope and consequences. Use proposed unless explicit approval exists. Link superseded decisions and conflicting records. Check the original remains readable."
+  ],
+  "research": [
+    "investigating a claim",
+    "Separate observations from hypotheses. Record prediction, counterexample and source IDs. Check the evidence supports the chosen status."
+  ],
+  "experiment": [
+    "running a reproducible trial",
+    "Record inputs, environment, protocol, baseline, numerical tolerances and outputs. Link EXP and EVD records. Report how another reader can reproduce or falsify the result."
+  ],
+  "handoff": [
+    "transferring work between sessions",
+    "Read the newest checkpoint, reconcile it with Git and update HANDOFF.md with open questions, evidence and next authorized action. Test with brain resume."
+  ],
+  "audit": [
+    "preparing any answer or checking memory integrity",
+    "Run brain doctor, inspect unresolved conflicts, verify source attribution and challenge stale assumptions. Report failures and untested areas."
+  ],
+  "compact": [
+    "reducing startup context",
+    "Move only navigation detail into linked topical notes, preserve original records and history, regenerate brain index and compare retrieval before and after."
+  ],
+  "migrate": [
+    "changing the installed standard",
+    "Check lock.json and git status. Run brain upgrade for a preview. Review conflicts and back up the tree before --apply. Validate content and compare history."
+  ],
+  "git": [
+    "branching or merging project work",
+    "Check Git HEAD and base. Run brain workstream after checkout. Preserve branch records on merge, require review before promotion and verify core decisions remain scoped."
+  ]
+}

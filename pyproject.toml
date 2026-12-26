@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-brain-cli"
+version = "1.2.0rc1"
+description = "Portable, branch-scoped project memory"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+[project.scripts]
+brain = "project_brain.cli:main"
+[tool.setuptools.package-data]
+project_brain = ["assets/*"]

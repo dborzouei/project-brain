@@ -1,0 +1,8 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["id","scope","kind","title","date","actor","status","links","topics"],"properties":{
+"id":{"type":"string","pattern":"^[A-Z][A-Z0-9]*(?:-WS-[A-Z0-9]+)?-[A-Z]+-[0-9]{4,}$"},
+"scope":{"type":"string","pattern":"^(core|WS-[A-Z0-9]+)$"},
+"kind":{"enum":["CP","DEC","SES","IDE","HYP","FND","EXP","EVD","QUE","COR","REF","TSK","CONF","FAIL","DISC"]},
+"title":{"type":"string","minLength":1},"date":{"type":"string","format":"date"},"actor":{"type":"string","minLength":1},
+"status":{"enum":["recorded","proposed","accepted","open","closed","perspective","hypothesis","derived","simulated","observed","reproduced","disputed","inconclusive","refuted"]},
+"links":{"type":"object","propertyNames":{"enum":["related","evidence","supersedes","conflicts","promotes","source"]},"additionalProperties":{"type":"array","items":{"type":"string"}}},
+"topics":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}

@@ -1,0 +1,8 @@
+{
+"software":"Record architecture constraints, implementation commit, reproducible tests, CI evidence, deployment and rollback separately.",
+"scientific":"Distinguish perspective, hypothesis, derived, simulated, observed, reproduced, disputed, inconclusive and refuted. Keep sources, protocol, parameters, uncertainty and counterexamples.",
+"multi-agent":"Choose the relevant roles. Assign a single writer per record. Reconcile concurrent edits before updating STATE. A role file grants no authority to delegate or publish.",
+"product":"Track user needs, acceptance criteria, release evidence and feedback.",
+"business":"Record dated assumptions, options, constraints, stakeholders and outcome metrics.",
+"personal":"Minimize sensitive information, distinguish private reflections from shareable conclusions and confirm audience."
+}

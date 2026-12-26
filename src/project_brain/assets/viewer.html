@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>نقشهٔ گفتگو | Project Brain</title>
+<style>
+:root{--ink:#172b29;--sub:#556863;--line:#cbd5cf;--paper:#f0f4ee;--blue:#174bbc;--orange:#b84218;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.82 "Vazirmatn","Noto Sans Arabic",Tahoma,sans-serif;background:white;display:flex;flex-direction:column;height:100dvh}
+button,select,input{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:0;min-width:0}
+button,select{cursor:pointer}
+button{min-height:40px;padding:4px 12px}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled),select:hover{color:var(--blue);background:#edf3ff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+svg{display:block}
+header,nav,.filters,.tools,.row,.meta,.bar,.legend,.foot,.pages,.brand,.reader,.caption{display:flex;align-items:center}
+header{padding:0 24px;min-height:74px;border-bottom:1px solid var(--line);gap:30px}
+.brand{gap:12px}
+.wordmark{font:700 19px/1.2 Arial,sans-serif;letter-spacing:-.7px;direction:ltr}
+#project{display:block;direction:ltr;unicode-bidi:isolate;font-size:12px;color:var(--sub);margin-top:3px;text-align:right}
+nav{height:100%;gap:15px}
+nav button{height:100%;display:flex;align-items:center;gap:7px;font-size:15px;border-bottom:3px solid transparent;padding-top:7px}
+nav button.on{color:var(--blue);border-color:var(--blue);font-weight:bold}
+.search{display:flex;align-items:center;gap:9px;margin-right:auto;padding:6px 12px;width:clamp(245px,27vw,420px);background:#f2f5f4;border-radius:5px;color:var(--sub)}
+.search input{flex:1;outline:none;color:var(--ink)}
+.search:focus-within{outline:2px solid var(--blue)}
+kbd,.latin,.number{font:13px/1.5 "SFMono-Regular",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+kbd{padding:0 6px;border:1px solid var(--line);border-radius:3px}
+#workspace{display:grid;grid-template-columns:clamp(320px,28vw,440px) minmax(0,1fr);flex:1;min-height:0}
+aside{grid-column:1;grid-row:1;border-left:1px solid var(--line);min-height:0;overflow:auto;padding:22px 24px 48px;overflow-wrap:anywhere;scrollbar-width:thin}
+main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;background:var(--paper)}
+.filters{gap:12px;min-height:55px;padding:4px 20px;border-bottom:1px solid var(--line);font-size:14px}
+.filters select{max-width:29%;min-height:40px;text-overflow:ellipsis}
+.filters button{padding:4px 8px;display:flex;align-items:center;gap:6px}
+#clear{margin-right:auto}
+#openOnly.on{color:white;background:var(--ink);border-radius:4px}
+#stage{min-height:0;position:relative;flex:1;overflow:hidden}
+#map{display:block;position:absolute;inset:0;width:100%;height:100%;direction:ltr;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+.node{cursor:pointer;outline:none}
+.node text{font:15px Tahoma,"Noto Sans Arabic",sans-serif;fill:var(--ink);pointer-events:none}
+.node text.note{font-size:12px;fill:var(--sub)}
+.node text.netText{font-size:13px;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.node:hover .station,.node:focus-visible .station{stroke-width:5}
+.node:hover text,.node:focus-visible text{font-weight:bold}
+.tools{position:absolute;bottom:15px;left:16px;direction:ltr;background:white;border:1px solid #bbc9c1;border-radius:5px;overflow:hidden}
+.tools button{min-width:40px;display:grid;place-items:center;padding:0 9px}
+.tools .number{font-size:12px;color:var(--sub)}
+#fit{border-left:1px solid var(--line)}
+#focusBox{display:none;position:absolute;top:44%;width:100%;text-align:center;pointer-events:none;color:var(--sub)}
+.caption{justify-content:space-between;padding:15px 22px 0;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:16px}
+#counts,small,.dim,.summary{color:var(--sub);font-size:13px}
+.foot{justify-content:space-between;padding:9px 20px;gap:12px;border-top:1px solid var(--line);font-size:13px;min-height:46px}
+.legend{gap:14px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pages{gap:4px;white-space:nowrap;direction:ltr}
+.pages button{min-height:32px;padding:0 7px}
+[hidden]{display:none!important}
+.reader{justify-content:space-between;color:var(--sub);margin-bottom:15px;font-size:13px}
+.reader button{min-height:34px;padding:3px 7px;display:inline-flex;align-items:center}
+.reader .nav{display:flex;gap:3px}
+h2{font-size:23px;letter-spacing:-.35px;line-height:1.65}
+h3{margin:22px 0 6px;font-size:14px}
+.summary{margin:6px 0}
+.meta{gap:9px;color:var(--sub);font-size:13px}
+.meta strong{color:var(--blue)}
+.row{gap:8px;flex-wrap:wrap}
+.action,.primary{font-weight:bold;border:1px solid #9faea7;border-radius:5px;font-size:14px}
+.primary{color:white;background:var(--blue);border-color:var(--blue)}
+button.primary:hover:not(:disabled){background:#103784;color:white}
+.pin{font-size:13px;background:#eff4ff;padding:7px 10px;margin:12px 0;color:var(--blue)}
+.item{display:block;position:relative;margin:0;padding:10px 0 10px 23px;text-align:right;width:100%;border-top:1px solid #e0e5e2;font-size:14px;line-height:1.75}
+.item small{font-size:11px;display:block;margin-top:3px}
+.item svg{position:absolute;left:2px;top:calc(50% - 9px);color:var(--sub)}
+.item .dot{margin-left:7px}
+details{border-block:1px solid var(--line);margin:18px 0;padding:10px 0}
+details summary{font-size:14px;font-weight:bold;cursor:pointer}
+.body{margin:12px 0;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+details small{display:block;word-break:break-word}
+.more{color:var(--blue);font-size:13px}
+dialog{background:white;border:0;padding:24px;color:inherit;max-height:88dvh;width:min(940px,94vw);overflow:auto;border-radius:8px}
+dialog::backdrop{background:#152c2866}
+.bar{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols>div{min-width:0}
+.cols>div>h3:first-child{border-top:4px solid var(--blue);padding-top:12px;font-size:16px}
+.cols>div+div>h3:first-child{border-color:var(--orange)}
+@media(max-width:980px){
+ body{height:auto;min-height:100dvh}
+ header{min-height:0;padding:12px 16px 0;gap:10px 18px;flex-wrap:wrap}
+ nav{order:3;flex-basis:100%;height:48px}
+ #workspace{display:flex;flex-direction:column}
+ aside{border:0;overflow:visible;padding:18px 20px 36px}
+ main{border-bottom:1px solid var(--line)}
+ #stage{height:clamp(370px,53dvh,630px);flex:none}
+ .legend{gap:8px 12px}
+ .reader{margin-bottom:6px}
+}
+@media(max-width:580px){
+ header{padding:12px 12px 0;gap:6px 10px}
+ .wordmark{font-size:16px}
+ .brand{gap:7px}
+ .brand>svg{width:28px}
+ #project{font-size:11px;max-width:43vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .search{width:auto;flex:1;min-width:110px;padding:7px;gap:5px}
+ .search input{font-size:14px;width:60px}
+ kbd{display:none}
+ nav{height:44px;gap:0}
+ nav button{flex:1;justify-content:center;padding-inline:0;font-size:14px}
+ .filters{gap:6px;min-height:46px;padding:2px 9px;font-size:12px}
+ .filters select{flex:1;max-width:31%}
+ .filters button{padding:0 4px;gap:3px}
+ #clear span{display:none}
+ .caption{padding:10px 13px 0;gap:6px}
+ h1{font-size:14px}
+ #counts,.foot{font-size:11px}
+ .foot{padding:6px 12px;flex-wrap:wrap;gap:4px;min-height:34px}
+ .tools{bottom:4px;left:8px}
+ .tools button{min-width:34px;min-height:34px;padding:0 6px}
+ .tools .number{font-size:11px}
+ .cols{grid-template-columns:1fr}
+ h2{font-size:20px}
+ dialog{padding:15px}
+}
+</style>
+<body>
+<header>
+<div class="brand"><svg width="37" height="40" viewBox="0 0 36 40" fill="none" stroke="#174bbc" stroke-width="4"><path d="M27 37V14Q27 8 21 8H7M27 23L10 34"/><path d="M27 23L9 16" stroke="#b84218"/><circle cx="7" cy="8" r="4" fill="white"/><circle cx="8" cy="16" r="3" stroke="#b84218" fill="white"/><circle cx="9" cy="34" r="3" fill="white"/></svg><div><div class="wordmark">Project Brain</div><small id="project"></small></div></div>
+<nav aria-label="نما"><button id="tree">مسیر گفتگو</button><button id="net">شبکهٔ دانش</button></nav>
+<label class="search"><input id="query" type="search" aria-label="جست‌وجو" placeholder="جست‌وجو"><kbd>/</kbd></label>
+</header>
+<div id="workspace">
+<main>
+<div class="filters"><select id="thread" aria-label="گفتگو"></select><select id="kind" aria-label="نوع سند"></select><button id="openOnly">کارهای باز</button><button id="clear" aria-label="بازنشانی"><span>بازنشانی</span></button></div>
+<div class="caption"><h1 id="heading"></h1><span id="counts"></span></div>
+<div id="stage">
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="نقشهٔ تعاملی"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#72867e"/></marker></defs><g id="scene"></g></svg>
+<div id="focusBox">نتیجه‌ای پیدا نشد. جست‌وجو یا فیلترها را تغییر بده.</div>
+<div class="tools"><button id="minus" aria-label="کوچک کردن"></button><span id="zoomLevel" class="number"></span><button id="plus" aria-label="بزرگ کردن"></button><button id="fit" aria-label="نمای کامل" title="نمای کامل"></button></div>
+</div>
+<div class="foot"><div class="legend" id="legend"></div><div class="pages"><button id="prev" aria-label="صفحهٔ قبل"></button><span id="info"></span><button id="next" aria-label="صفحهٔ بعد"></button></div></div>
+</main>
+<aside id="panel" aria-label="جزئیات"></aside>
+</div>
+<dialog id="compare"><div class="bar"><h2>مقایسهٔ دو مسیر</h2><button id="close">بستن</button></div><div id="report"></div></dialog>
+<script type="application/json" id="data">__GRAPH_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),M=D.messages,R=D.records,ms=Object.values(M),rs=Object.values(R),nodes=new Map(),edges=[],near=new Map(),labels={user:'کاربر',assistant:'دستیار',DEC:'تصمیم',HYP:'فرضیه',EXP:'آزمایش',FND:'یافته',EVD:'شاهد',COR:'اصلاح',DISC:'بحث',SES:'جلسه',TSK:'اقدام',CP:'نقطهٔ ثبت',REF:'منبع',QUE:'پرسش',IDE:'ایده',FAIL:'شکست',CONF:'تعارض'},colors={user:'#174bbc',assistant:'#08735b',DEC:'#af5412',HYP:'#834682',EXP:'#016f88',FND:'#307630',EVD:'#427d50',COR:'#b12648',CONF:'#af1e36',FAIL:'#af1e36'},events={root:'آغاز',unknown:'والد نامعلوم',fork:'انشعاب',continue:'ادامهٔ ترد',reply:'پاسخ'},relations={source:'منبع',related:'مرتبط',promotes:'ارتقای تصمیم',supersedes:'جایگزینی',conflicts:'تعارض',evidence:'شاهد',record:'سند پیام',parent:'والد'},status={open:'باز',disputed:'اختلاف',closed:'بسته',accepted:'مصوب',proposed:'پیشنهادی',recorded:'ثبت‌شده',observed:'مشاهده',superseded:'منسوخ',hypothesis:'فرضیه',simulated:'شبیه‌سازی',verbatim:'متن اصلی',redacted:'پالایش‌شده',summary:'خلاصه',draft:'پیش‌نویس'};
+const fa=n=>n.toLocaleString('fa-IR'),kind=n=>n.role||n.kind,title=n=>n.summary||n.title,color=n=>colors[kind(n)]||'#607772',norm=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]/g,''),trim=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
+const ids=arr=>arr.map(n=>n.id),lookup=id=>nodes.get(id),msg=id=>Object.hasOwn(M,id),kid=new Map(),done=new Set(),replaced=new Set();
+for(const n of [...ms,...rs]){nodes.set(n.id,n);near.set(n.id,[]);kid.set(n.id,[])}
+function edge(a,b,k){if(!nodes.has(a)||!nodes.has(b))return;edges.push({a,b,k});near.get(a).push([b,k,true]);near.get(b).push([a,k,false])}
+for(const n of ms){if(n.parent){edge(n.parent,n.id,'parent');kid.get(n.parent).push(n.id)}edge(n.id,n.record,'record')}
+// Traverse parent links before filtering and pagination. Visit replies before forks.
+const stack=ms.filter(n=>!n.parent).reverse();
+ms.length=0;
+while(stack.length){
+ const n=stack.pop();
+ ms.push(n);
+ const children=kid.get(n.id).map(lookup);
+ children.sort((a,b)=>Number(a.event==='reply')-Number(b.event==='reply'));
+ for(const child of children)stack.push(child)
+}
+for(const n of rs)for(const [k,L] of Object.entries(n.links))for(const b of L){edge(n.id,b,k);if(k==='supersedes')replaced.add(b);if(k==='source'&&n.topics.includes('turn:response'))done.add(b)}
+function open(n){return n&&!replaced.has(n.id)&&(!n.role?(['open','disputed','proposed'].includes(n.status)||n.topics.includes('turn:request')&&!done.has(n.id)):open(lookup(n.record)))}
+function state(n){let s=replaced.has(n.id)?'superseded':n.mode||n.status;return status[s]||s}
+function path(id){let p=[];while(id&&msg(id)){p.push(id);id=lookup(id).parent}return p.reverse()}
+function el(tag,txt='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+function svg(tag,attr,par){let e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attr))e.setAttribute(k,v);par.append(e);return e}
+function btn(t,fn,cls=''){let b=el('button',t,cls);b.onclick=fn;return b}
+function option(id,v,t){let o=el('option',t);o.value=v;$(id).append(o)}
+const threadKey=n=>n.scope+'/'+n.thread;
+option('thread','','همهٔ تردها');for(let t of new Set(ms.map(threadKey)))option('thread',t,t)
+option('kind','','همهٔ انواع');for(let t of new Set([...nodes.values()].map(kind)))option('kind',t,labels[t]||t)
+$('project').textContent=D.name+'  /  '+D.scope+ (D.demo?'  •  نمونهٔ ساختگی':'  •  نسخهٔ محلی');
+$('counts').textContent=fa(ms.length)+' پیام  ·  '+fa(rs.length)+' سند  ·  '+fa(ms.filter(x=>x.event==='fork').length)+' انشعاب';
+let tree=!!ms.length,selected=null,pin=null,only=false,view=[],positions=new Map(),scale=1,tx=0,ty=0,bounds=[],drag=null,anchor=null;
+const map=$('map'),scene=$('scene'),panel=$('panel');
+const strokes={
+ tree:'M17 3v18M17 14L6 7M17 14L6 20',
+ net:'M6 4l13 6-10 9z M6 4L3 13l6 6M3 13l16-3',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ fit:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+ clear:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+ openOnly:'M20 10a8 8 0 1 1-7-6M17 5l2 2 3-4',
+ prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+ search:'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5',
+ jump:'M20 12H4m7-7-7 7 7 7'
+};
+function icon(key){
+ const node=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const [attr,v] of Object.entries({width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true}))node.setAttribute(attr,v);
+ svg('path',{d:strokes[key]},node);
+ return node
+}
+for(const k of Object.keys(strokes))if($(k))$(k).prepend(icon(k));
+$('query').parentNode.prepend(icon('search'));
+function dot(c){let d=el('i','','dot');d.style.background=c;return d}
+function item(id,prefix=''){
+ const n=lookup(id),b=btn('',()=>go(id),'item');
+ b.append(dot(color(n)),document.createTextNode(prefix+title(n)),el('small',id,'latin'),icon('jump'));
+ return b
+}
+function list(box,heading,L){
+ if(!L.length)return;
+ box.append(el('h3',heading+' ('+fa(L.length)+')'));
+ const more=btn('نمایش بیشتر',append,'more');
+ let i=0;
+ function append(){
+  more.remove();
+  for(const id of L.slice(i,i+8))box.append(item(id,(labels[kind(lookup(id))]||'')+' · '));
+  i+=8;
+  if(i<L.length)box.append(more)
+ }
+ append()
+}
+function recordsFor(L){
+ let found=new Set();
+ for(const x of L){
+  const r=lookup(x).record;
+  if(!r)continue;
+  found.add(r);
+  for(const [id,k,out] of near.get(r))if(!msg(id)&&(!out||k!=='source'))found.add(id)
+ }
+ return found
+}
+function move(step){
+ const target=ordered[ordered.findIndex(n=>n.id===selected)+step];
+ if(!target)return;
+ if(positions.has(target.id))return go(target.id);
+ selected=anchor=target.id;
+ render()
+}
+function detail(){
+ panel.replaceChildren();
+ const n=lookup(selected);
+ if(!n){panel.append(el('h2','چیزی برای نمایش نیست'),el('p','یک عبارت کوتاه‌تر یا نوع دیگری از سند را انتخاب کن.','summary'));return}
+ const i=ordered.indexOf(n),head=el('div','','reader'),nav=el('div','','nav');
+ for(const [k,step,label] of [['next',-1,'مورد قبلی'],['prev',1,'مورد بعدی']]){
+  const b=btn('',()=>move(step));b.append(icon(k));b.disabled=!ordered[i+step];b.setAttribute('aria-label',label);nav.append(b)
+ }
+ head.append(el('span',n.id,'latin'),nav);
+ let meta=el('div','','meta');
+ meta.append(el('strong',labels[kind(n)]),el('span',state(n)));
+ if(n.role)meta.append(el('span',events[n.event]));
+ if(open(n)&&n.status!=='open')meta.append(el('span','باز'));
+ panel.append(head,meta,el('h2',title(n)));
+ panel.append(el('p',n.role?n.thread:n.actor+' · '+n.date+' · '+n.scope,'summary'));
+ if(n.role){
+  const row=el('div','','row');
+  if(pin)panel.append(el('div','مسیر اول · '+title(lookup(pin)),'pin'));
+  if(pin&&pin!==n.id)row.append(btn('مقایسه با مسیر اول',compareNow,'primary'));
+  row.append(btn(pin===n.id?'لغو انتخاب مسیر':'انتخاب مسیر اول',()=>{
+   pin=pin===n.id?null:n.id;paint();detail()
+  },pin?'action':'primary'));
+  panel.append(row)
+ }
+ const d=el('details');
+ const body=n.text||n.body;
+ d.open=body.length<350;
+ d.append(el('summary',n.role?'متن پیام':'متن سند'),el('div',body,'body'),el('small',n.origin||n.path||''));
+ panel.append(d);
+ if(n.role){
+  if(n.parent)list(panel,'پیام والد',[n.parent]);
+  list(panel,'ادامه‌ها',kid.get(n.id));
+  if(n.parent&&kid.get(n.parent).length>1)list(panel,'مسیرهای موازی',kid.get(n.parent).filter(x=>x!==n.id));
+  list(panel,'اسناد مرتبط',[...recordsFor([n.id])])
+ }else{
+  let by=new Map();
+  for(const [id,k,out] of near.get(n.id)){
+   const key=(out?'ارجاع به ':'ارجاع از ')+relations[k];
+   if(!by.has(key))by.set(key,[]);
+   by.get(key).push(id)
+  }
+  for(const [k,L] of by)list(panel,k,L)
+ }
+ if(view.length>1)list(panel,'بقیهٔ این نما',ids(view).filter(x=>x!==n.id));
+ panel.scrollTop=0
+}
+function compareNow(){
+ if(!pin||pin===selected)return;
+ const a=path(pin),b=path(selected);let i=0;while(i<a.length&&a[i]===b[i])i++;
+ const A=recordsFor(a.slice(i)),B=recordsFor(b.slice(i)),same=[...A].filter(k=>B.has(k)),box=$('report');box.replaceChildren();
+ box.append(el('h3','آخرین پیام مشترک'));if(i)box.append(item(a[i-1]));else box.append(el('p','پیام مشترک ثبت نشده است.'));
+ list(box,'اسناد مشترک پس از جدایی',same);
+ const cols=el('div','','cols');for(const [label,p,S] of [['مسیر اول',a,A],['مسیر دوم',b,B]]){
+ let col=el('div');col.append(el('h3',label+' · '+title(lookup(p.at(-1)))));
+ list(col,'پیام‌ها',p.slice(i));list(col,'تصمیم‌های مسیر',[...recordsFor(p)].filter(k=>lookup(k).kind==='DEC'));
+ list(col,'موارد باز',[...S].filter(k=>open(lookup(k))));list(col,'اصلاح و تغییر نظر',[...S].filter(k=>lookup(k).kind==='COR'||lookup(k).links.supersedes?.length));
+ list(col,'فرضیه‌ها، آزمایش‌ها و یافته‌ها',[...S].filter(k=>['HYP','EXP','FND','EVD'].includes(lookup(k).kind)));cols.append(col)}
+ box.append(cols);$('compare').showModal()
+}
+function placeGraph(){
+ let P=view.map((n,i)=>{let r=45*Math.sqrt(i+1),t=i*2.39996;let p={x:r*Math.cos(t),y:r*Math.sin(t)};positions.set(n.id,p);return p});
+ let E=edges.filter(e=>positions.has(e.a)&&positions.has(e.b));
+ for(let step=0;step<115;step++){
+ for(let i=0;i<P.length;i++){let p=P[i];p.x*=.994;p.y*=.994;
+ for(let j=0;j<i;j++){let q=P[j],x=p.x-q.x,y=p.y-q.y,d=x*x+y*y+.1,f=Math.min(.33,46/d);p.x+=x*f;p.y+=y*f;q.x-=x*f;q.y-=y*f}}
+ for(let e of E){let a=positions.get(e.a),b=positions.get(e.b),x=b.x-a.x,y=b.y-a.y,d=Math.hypot(x,y)||1,f=(d-117)/d*.052;a.x+=x*f;a.y+=y*f;b.x-=x*f;b.y-=y*f}
+ }
+}
+const ink='#172b29',blue='#174bbc',rust='#b84218';
+const routes=[blue,rust,'#067362','#985219','#663693'];
+let page=0,allCount=0,ordered=[];
+const pageSize=180;
+function placeTree(){
+ const show=new Set(ids(view));
+ const roots=view.filter(n=>!show.has(n.parent));
+ let lane=0,branch=0;
+ const stack=roots.map(n=>[n,0,blue]).reverse(),order=[];
+ const compact=map.clientWidth<540;
+ while(stack.length){
+  const [n,d,c]=stack.pop();
+  order.push([n,d,c]);
+  const children=kid.get(n.id).filter(k=>show.has(k)).map(lookup);
+  for(const child of children.slice().reverse()){
+   const next=child.event==='fork'?routes[++branch%routes.length]:c;
+   stack.push([child,d+1,next])
+  }
+ }
+ for(const [n,d,c] of order.reverse()){
+  const children=kid.get(n.id).filter(k=>show.has(k));
+  const x=children.length?(positions.get(children[0]).x+positions.get(children.at(-1)).x)/2:lane++*(compact?205:310);
+  positions.set(n.id,{x,y:d*(compact?90:97),c})
+ }
+}
+function transform(){
+ scene.setAttribute('transform','translate('+tx+' '+ty+') scale('+scale+')');
+ $('zoomLevel').textContent=Math.round(scale*100)+'%'
+}
+function fit(){
+ if(!bounds.length)return;
+ const [x,y,w,h]=bounds;
+ scale=Math.min(tree?1.32:1.55,(map.clientWidth-26)/w,(map.clientHeight-70)/h);
+ tx=map.clientWidth/2-(x+w/2)*scale;
+ ty=(map.clientHeight-28)/2-(y+h/2)*scale;
+ transform()
+}
+function zoom(f,x=map.clientWidth/2,y=map.clientHeight/2){
+ const z=Math.max(.001,Math.min(5,scale*f));
+ tx=x-(x-tx)*z/scale;ty=y-(y-ty)*z/scale;scale=z;transform()
+}
+function rail(p,q){
+ const y=(p.y+q.y)/2;
+ if(p.x===q.x)return 'M'+p.x+' '+p.y+' V'+q.y;
+ const r=Math.min(19,Math.abs(p.x-q.x)/2),s=Math.sign(q.x-p.x);
+ return 'M'+p.x+' '+p.y+' V'+(y-r)+' q0 '+r+' '+(s*r)+' '+r+' H'+(q.x-s*r)+' q'+(s*r)+' 0 '+(s*r)+' '+r+' V'+q.y
+}
+function paint(){
+ scene.replaceChildren();
+ const adjacent=new Set((near.get(selected)||[]).map(t=>t[0]));
+ const lineage=new Set(path(selected));
+ const compact=map.clientWidth<540;
+ const width=compact?186:279;
+ for(const {a,b,k} of edges){
+  if(!positions.has(a)||!positions.has(b))continue;
+  const p=positions.get(a),q=positions.get(b),hi=a===selected||b===selected;
+  const dir=Math.atan2(q.y-p.y,q.x-p.x);
+  const to=[q.x-15*Math.cos(dir),q.y-15*Math.sin(dir)];
+  const attr=tree?{d:rail(p,q),stroke:q.c,'stroke-width':lineage.has(b)?6:4,opacity:lineage.has(b)?1:.67}:
+   {d:'M'+p.x+' '+p.y+' L'+to.join(' '),stroke:['supersedes','conflicts'].includes(k)?rust:hi?blue:'#7b8f89','stroke-width':hi?2.4:1.4,opacity:hi?1:.52,'marker-end':'url(#arrow)'};
+  const line=svg('path',{fill:'none',...attr},scene);
+  svg('title',{},line).textContent=relations[k]
+ }
+ for(const n of view){
+  const p=positions.get(n.id),sel=n.id===selected;
+  const g=svg('g',{class:'node',transform:'translate('+p.x+' '+p.y+')',tabindex:'0',role:'button','data-id':n.id,'aria-label':title(n),'aria-pressed':sel},scene);
+  svg('title',{},g).textContent=title(n)+' · '+n.id;
+  if(tree){
+   const left=21-width;
+   svg('rect',{x:left,y:-30,width:width-1,height:60,rx:5,fill:sel?'#fff': 'transparent',stroke:sel?p.c:'none','stroke-width':1.7},g);
+   const tag=svg('text',{x:-25,y:-7,'text-anchor':'start',direction:'rtl',class:'note'},g);
+   tag.textContent=labels[n.role]+(['fork','continue'].includes(n.event)?' · '+events[n.event]:'');
+   tag.style.fill=p.c;
+   const text=svg('text',{x:-25,y:16,'text-anchor':'start',direction:'rtl'},g);
+   text.style.fontWeight=sel?'700':'500';
+   const full=title(n),limit=width-55;
+   text.textContent=trim(full,50);
+   if(compact&&text.getComputedTextLength()>limit){
+    tag.setAttribute('y',-15);
+    text.setAttribute('y',4);
+    let at=Math.min(48,full.length);
+    while(at>1&&text.getComputedTextLength()>limit)text.textContent=full.slice(0,--at);
+    const space=full.lastIndexOf(' ',at);
+    if(space>at/2)at=space;
+    text.textContent=full.slice(0,at);
+    const second=svg('tspan',{x:-25,dy:18},text);
+    const rest=full.slice(at).trimStart();
+    let end=Math.min(50,rest.length);
+    second.textContent=trim(rest,end);
+    while(end>1&&second.getComputedTextLength()>limit)second.textContent=trim(rest,--end)
+   }else{
+    let last=Math.min(50,full.length);
+    while(last>1&&text.getComputedTextLength()>limit)text.textContent=trim(full,--last)
+   }
+   if(pin===n.id)svg('path',{d:'M-16 -23 H-5 V-9 L-10 -13 L-16 -9Z',fill:rust},g);
+   if(kid.get(n.id).length>1)svg('circle',{r:16,fill:'white',stroke:ink,'stroke-width':2},g);
+   svg('circle',{r:10,fill:n.role==='user'?p.c:'white',stroke:p.c,'stroke-width':4,class:'station'},g);
+   if(sel)svg('circle',{r:4,fill:n.role==='user'?'white':p.c},g)
+  }else{
+   if(sel||open(n))svg('circle',{r:sel?19:16,fill:'none',stroke:sel?ink:rust,'stroke-dasharray':sel?'none':'3 3'},g);
+   svg('circle',{r:sel?12:Math.min(13,6+near.get(n.id).length),fill:color(n),stroke:'white','stroke-width':2,class:'station'},g);
+   if(sel||adjacent.has(n.id)||view.length<24){
+    const text=svg('text',{'text-anchor':'middle',y:32,direction:'rtl',class:'netText'},g);
+    text.textContent=trim(title(n),21)
+   }
+  }
+  g.onclick=()=>{if(!drag?.moved)go(n.id)};
+  g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(n.id);scene.querySelector('[aria-pressed="true"]')?.focus()}}
+ }
+}
+function resetFilters(){$('query').value=$('thread').value=$('kind').value='';only=false;page=0}
+function go(id){
+ $('compare').close();
+ selected=id;
+ if(!positions.has(id)){
+  tree=msg(id);resetFilters();anchor=id;render();return
+ }
+ const p=positions.get(id);
+ if(p.x*scale+tx<30||p.x*scale+tx>map.clientWidth-20||p.y*scale+ty<25||p.y*scale+ty>map.clientHeight-25){
+  tx=map.clientWidth*(tree?.68:.5)-p.x*scale;ty=map.clientHeight/2-p.y*scale;transform()
+ }
+ paint();detail()
+}
+function render(keepPage=false){
+ const q=norm($('query').value),t=$('thread').value,k=$('kind').value;
+ const group=ms.filter(n=>!t||threadKey(n)===t),records=t?recordsFor(ids(group)):null;
+ const candidates=tree?group:[...group,...rs.filter(n=>!records||records.has(n.id))];
+ const matches=candidates.filter(n=>(!k||kind(n)===k)&&(!only||open(n))&&(!q||norm(JSON.stringify(n)).includes(q)));
+ ordered=matches;
+ if(keepPage!==true)page=0;
+ if(anchor)page=Math.max(0,Math.floor(matches.findIndex(n=>n.id===anchor)/pageSize));
+ anchor=null;allCount=matches.length;
+ const start=page*pageSize;
+ view=matches.slice(start,start+pageSize);
+ if(!view.some(n=>n.id===selected))selected=(tree&&view.find(n=>kid.get(n.id).length>1)||view.at(tree?-1:0))?.id||null;
+ for(const [id,on] of [['tree',tree],['net',!tree],['openOnly',only]]){
+  $(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',String(on))
+ }
+ $('heading').textContent=tree?'شاخه‌های گفتگو':'ارتباط اسناد و پیام‌ها';
+ $('focusBox').style.display=view.length?'none':'block';
+ $('info').textContent=allCount>pageSize?fa(page+1)+' / '+fa(Math.ceil(allCount/pageSize)):fa(allCount)+(tree?' پیام':' گره');
+ $('next').hidden=$('prev').hidden=allCount<=pageSize;
+ $('next').disabled=start+pageSize>=allCount;$('prev').disabled=!page;
+ positions.clear();
+ if(tree)placeTree();else placeGraph();
+ const pts=[...positions.values()],xs=pts.map(n=>n.x),ys=pts.map(n=>n.y),x=Math.min(...xs),y=Math.min(...ys);
+ const w=map.clientWidth<540?186:279;
+ bounds=view.length?[x-(tree?w-14:94),y-37,Math.max(...xs)-x+(tree?w+14:188),Math.max(...ys)-y+82]:[];
+ $('legend').replaceChildren();
+ if(tree){
+  for(const [label,c] of [['کاربر',ink],['دستیار','transparent'],['انشعاب',rust]]){
+   const tag=el('span',label),d=dot(c);d.style.border='2px solid '+(c==='transparent'?ink:c);tag.prepend(d);$('legend').append(tag)
+  }
+ }else for(const key of ['user','assistant','DEC','HYP','EXP','EVD','COR']){
+  if(!view.some(n=>kind(n)===key))continue;
+  const tag=el('span',labels[key]);tag.prepend(dot(colors[key]));$('legend').append(tag)
+ }
+ paint();fit();detail()
+}
+$('next').onclick=()=>{page++;render(true)};
+$('prev').onclick=()=>{page--;render(true)};
+document.addEventListener('keydown',e=>{
+ if($('compare').open||['INPUT','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='/'){e.preventDefault();$('query').focus()}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();move(e.key==='ArrowDown'?1:-1)}
+});
+$('tree').onclick=()=>{tree=true;only=false;$('kind').value='';render()};$('net').onclick=()=>{tree=false;render()};
+$('close').onclick=()=>$('compare').close();$('fit').onclick=fit;$('minus').onclick=()=>zoom(.8);$('plus').onclick=()=>zoom(1.25);
+$('query').oninput=render;$('thread').onchange=render;$('kind').onchange=()=>{if($('kind').value&&!['user','assistant'].includes($('kind').value))tree=false;render()};
+$('openOnly').onclick=()=>{only=!only;if(only)tree=false;render()};$('clear').onclick=()=>{resetFilters();selected=pin=null;tree=!!ms.length;render()};
+map.onwheel=e=>{e.preventDefault();let b=map.getBoundingClientRect();zoom(e.deltaY>0?.88:1.13,e.clientX-b.left,e.clientY-b.top)};
+map.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,tx,ty,moved:false};if(!e.target.closest('.node'))map.setPointerCapture(e.pointerId)};
+map.onpointermove=e=>{if(!drag||!e.buttons)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){tx=drag.tx+dx;ty=drag.ty+dy;transform()}};
+window.onresize=()=>render(true);render()
+</script></html>

@@ -1,0 +1,393 @@
+{
+  "demo": true,
+  "name": "آزمایشگاه جست‌وجو",
+  "scope": "demo",
+  "messages": {
+    "m1": {
+      "id": "m1",
+      "scope": "demo",
+      "thread": "main",
+      "parent": null,
+      "role": "user",
+      "event": "root",
+      "record": "SES-m1",
+      "summary": "چطور جست‌وجو را سریع‌تر کنیم؟",
+      "text": "در یک مخزن بزرگ جست‌وجو کند است. چه مسیری را امتحان کنیم؟",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m2": {
+      "id": "m2",
+      "scope": "demo",
+      "thread": "main",
+      "parent": "m1",
+      "role": "assistant",
+      "event": "reply",
+      "record": "DISC-m2",
+      "summary": "دو راه برای کاهش زمان پاسخ",
+      "text": "یک گروه نمایهٔ محلی بسازد و گروه دیگر از حافظهٔ موقت استفاده کند.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m3": {
+      "id": "m3",
+      "scope": "demo",
+      "thread": "main",
+      "parent": "m2",
+      "role": "user",
+      "event": "reply",
+      "record": "SES-m3",
+      "summary": "مسیر اول • نمایهٔ محلی",
+      "text": "ابتدا زمان ساخت و امکان بازسازی نمایه را اندازه بگیر.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m4": {
+      "id": "m4",
+      "scope": "demo",
+      "thread": "main",
+      "parent": "m3",
+      "role": "assistant",
+      "event": "reply",
+      "record": "DISC-m4",
+      "summary": "آزمون بازسازی نمایه",
+      "text": "نمایه پس از حذف با همان محتوا بازسازی شد.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m5": {
+      "id": "m5",
+      "scope": "demo",
+      "thread": "review",
+      "parent": "m4",
+      "role": "user",
+      "event": "continue",
+      "record": "SES-m5",
+      "summary": "پذیرش مشروط نمایه",
+      "text": "تا بررسی مسیر دوم، نمایه را گزینهٔ اصلی قرار می‌دهیم.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m6": {
+      "id": "m6",
+      "scope": "demo",
+      "thread": "cache",
+      "parent": "m2",
+      "role": "user",
+      "event": "fork",
+      "record": "SES-m6",
+      "summary": "مسیر دوم • حافظهٔ موقت",
+      "text": "برای پرسش‌های پرتکرار، نتیجه را موقتاً نگه داریم.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m7": {
+      "id": "m7",
+      "scope": "demo",
+      "thread": "cache",
+      "parent": "m6",
+      "role": "assistant",
+      "event": "reply",
+      "record": "DISC-m7",
+      "summary": "آزمون کهنگی نتایج",
+      "text": "با تغییر یک سند، پاسخ پیشین دیگر معتبر نبود. پیشنهاد اولیه را اصلاح می‌کنم.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m8": {
+      "id": "m8",
+      "scope": "demo",
+      "thread": "cache",
+      "parent": "m7",
+      "role": "user",
+      "event": "reply",
+      "record": "SES-m8",
+      "summary": "تصمیم جدید دربارهٔ کش",
+      "text": "کش فقط با کنترل نسخهٔ سند مجاز باشد.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    },
+    "m9": {
+      "id": "m9",
+      "scope": "demo",
+      "thread": "combined",
+      "parent": "m5",
+      "role": "assistant",
+      "event": "continue",
+      "record": "DISC-m9",
+      "summary": "جمع‌بندی دو آزمایش",
+      "text": "هر دو مسیر به بررسی نسخهٔ داده نیاز دارند.",
+      "origin": "سناریوی نمایشی",
+      "mode": "verbatim"
+    }
+  },
+  "records": {
+    "SES-m1": {
+      "id": "SES-m1",
+      "kind": "SES",
+      "actor": "کاربر",
+      "title": "چطور جست‌وجو را سریع‌تر کنیم؟",
+      "body": "در یک مخزن بزرگ جست‌وجو کند است. چه مسیری را امتحان کنیم؟",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "DISC-m2": {
+      "id": "DISC-m2",
+      "kind": "DISC",
+      "actor": "دستیار",
+      "title": "دو راه برای کاهش زمان پاسخ",
+      "body": "یک گروه نمایهٔ محلی بسازد و گروه دیگر از حافظهٔ موقت استفاده کند.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "SES-m3": {
+      "id": "SES-m3",
+      "kind": "SES",
+      "actor": "کاربر",
+      "title": "مسیر اول • نمایهٔ محلی",
+      "body": "ابتدا زمان ساخت و امکان بازسازی نمایه را اندازه بگیر.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "DISC-m4": {
+      "id": "DISC-m4",
+      "kind": "DISC",
+      "actor": "دستیار",
+      "title": "آزمون بازسازی نمایه",
+      "body": "نمایه پس از حذف با همان محتوا بازسازی شد.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "SES-m5": {
+      "id": "SES-m5",
+      "kind": "SES",
+      "actor": "کاربر",
+      "title": "پذیرش مشروط نمایه",
+      "body": "تا بررسی مسیر دوم، نمایه را گزینهٔ اصلی قرار می‌دهیم.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "SES-m6": {
+      "id": "SES-m6",
+      "kind": "SES",
+      "actor": "کاربر",
+      "title": "مسیر دوم • حافظهٔ موقت",
+      "body": "برای پرسش‌های پرتکرار، نتیجه را موقتاً نگه داریم.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "DISC-m7": {
+      "id": "DISC-m7",
+      "kind": "DISC",
+      "actor": "دستیار",
+      "title": "آزمون کهنگی نتایج",
+      "body": "با تغییر یک سند، پاسخ پیشین دیگر معتبر نبود. پیشنهاد اولیه را اصلاح می‌کنم.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "SES-m8": {
+      "id": "SES-m8",
+      "kind": "SES",
+      "actor": "کاربر",
+      "title": "تصمیم جدید دربارهٔ کش",
+      "body": "کش فقط با کنترل نسخهٔ سند مجاز باشد.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "DISC-m9": {
+      "id": "DISC-m9",
+      "kind": "DISC",
+      "actor": "دستیار",
+      "title": "جمع‌بندی دو آزمایش",
+      "body": "هر دو مسیر به بررسی نسخهٔ داده نیاز دارند.",
+      "links": {},
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "HYP-1": {
+      "id": "HYP-1",
+      "kind": "HYP",
+      "actor": "گروه",
+      "title": "نمایهٔ محلی زمان جست‌وجو را کم می‌کند",
+      "body": "نمایهٔ محلی زمان جست‌وجو را کم می‌کند",
+      "links": {
+        "source": [
+          "SES-m3"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "hypothesis"
+    },
+    "EXP-1": {
+      "id": "EXP-1",
+      "kind": "EXP",
+      "actor": "گروه",
+      "title": "بازتولید نمایه",
+      "body": "بازتولید نمایه",
+      "links": {
+        "source": [
+          "DISC-m4"
+        ],
+        "related": [
+          "HYP-1"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "DEC-1": {
+      "id": "DEC-1",
+      "kind": "DEC",
+      "actor": "کاربر",
+      "title": "انتخاب نمایهٔ بازسازی‌پذیر",
+      "body": "انتخاب نمایهٔ بازسازی‌پذیر",
+      "links": {
+        "source": [
+          "SES-m5"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "accepted"
+    },
+    "DEC-2": {
+      "id": "DEC-2",
+      "kind": "DEC",
+      "actor": "دستیار",
+      "title": "ذخیرهٔ پاسخ بدون قید نسخه",
+      "body": "ذخیرهٔ پاسخ بدون قید نسخه",
+      "links": {
+        "source": [
+          "SES-m6"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "proposed"
+    },
+    "EXP-2": {
+      "id": "EXP-2",
+      "kind": "EXP",
+      "actor": "گروه",
+      "title": "مقایسهٔ پاسخ قبل و بعد از ویرایش",
+      "body": "مقایسهٔ پاسخ قبل و بعد از ویرایش",
+      "links": {
+        "source": [
+          "DISC-m7"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "COR-1": {
+      "id": "COR-1",
+      "kind": "COR",
+      "actor": "دستیار",
+      "title": "اصلاح فرض اعتبار همیشگی پاسخ",
+      "body": "اصلاح فرض اعتبار همیشگی پاسخ",
+      "links": {
+        "source": [
+          "DISC-m7"
+        ],
+        "related": [
+          "DEC-2"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    },
+    "DEC-3": {
+      "id": "DEC-3",
+      "kind": "DEC",
+      "actor": "کاربر",
+      "title": "نیاز به کنترل نسخهٔ کش",
+      "body": "نیاز به کنترل نسخهٔ کش",
+      "links": {
+        "source": [
+          "SES-m8"
+        ],
+        "supersedes": [
+          "DEC-2"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "accepted"
+    },
+    "QUE-1": {
+      "id": "QUE-1",
+      "kind": "QUE",
+      "actor": "گروه",
+      "title": "حداکثر عمر مجاز کش چقدر است؟",
+      "body": "حداکثر عمر مجاز کش چقدر است؟",
+      "links": {
+        "source": [
+          "SES-m8"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "open"
+    },
+    "FND-1": {
+      "id": "FND-1",
+      "kind": "FND",
+      "actor": "گروه",
+      "title": "هر دو مسیر به نسخهٔ داده نیاز دارند",
+      "body": "هر دو مسیر به نسخهٔ داده نیاز دارند",
+      "links": {
+        "source": [
+          "SES-m5",
+          "SES-m8",
+          "DISC-m9"
+        ],
+        "related": [
+          "EXP-1",
+          "EXP-2"
+        ]
+      },
+      "date": "2026-12-25",
+      "scope": "demo",
+      "topics": [],
+      "status": "recorded"
+    }
+  }
+}
