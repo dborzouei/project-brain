@@ -1,4 +1,6 @@
-# Project Brain
+# <img src="docs/logo.svg" width="42" alt=""> Project Brain
+
+[Explore the demo](https://dborzouei.github.io/project-brain/) · [Download v1.2.0](https://github.com/dborzouei/project-brain/releases/tag/v1.2.0)
 
 **Project memory for coding agents and the people who work with them.**
 
@@ -15,6 +17,8 @@ Project Brain keeps that answer next to your code. It’s a small Python CLI tha
 In this demo, the cache looked fine until someone edited a note. The next search returned the old text. Now the team has a much better question to ask. **How do we know when a cached result is still valid?**
 
 ## Quickstart
+
+The distribution name is `project-brain-memory`. The command is `brain`. The similarly named PyPI package `project-brain-cli` belongs to a different project. Use a fresh virtual environment for this release.
 
 You'll need **Python 3.10 or later** and **Git** for branch workflows. The CLI has no third-party runtime dependencies. Once installed, it runs offline without a model account, API key, or database.
 

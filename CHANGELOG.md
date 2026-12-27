@@ -1,6 +1,8 @@
 # Changes
 
-## 1.2.0rc1
+## 1.2.0
+
+Rename the distribution to project-brain-memory to avoid a name conflict. The CLI remains brain. Add the project website and release verification.
 
 Explore the English viewer with a search experiment. Export explicitly approved PNG screenshots.
 
