@@ -57,8 +57,8 @@ def reference():
 
 class Documentation(unittest.TestCase):
     def test_wheel_examples(self):
-        names = re.findall(r"project_brain_cli-[^\s/]+\.whl", (ROOT / "docs/INSTALL.md").read_text(encoding="utf-8"))
-        self.assertEqual(set(names), {f"project_brain_cli-{__version__}-py3-none-any.whl"})
+        names = re.findall(r"project_brain_memory-[^\s/]+\.whl", (ROOT / "docs/INSTALL.md").read_text(encoding="utf-8"))
+        self.assertEqual(set(names), {f"project_brain_memory-{__version__}-py3-none-any.whl"})
 
     def test_reference(self):
         self.assertEqual(GUIDE.read_text(encoding="utf-8").split("<!-- CLI -->\n")[1], reference())

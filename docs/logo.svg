@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Project Brain">
+<rect width="96" height="96" rx="23" fill="#173fc4"/>
+<path d="M26 76V24H55a17 17 0 0 1 0 34H26" stroke="white" fill="none" stroke-width="9" stroke-linejoin="round"/>
+<path d="M26 58q11 0 17-9l7-10" stroke="#ff9663" stroke-width="7" fill="none"/>
+<circle cx="51" cy="38" r="7" fill="#ff9663"/><circle cx="26" cy="58" r="8" fill="white"/>
+</svg>

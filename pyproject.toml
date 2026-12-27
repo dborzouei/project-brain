@@ -3,9 +3,10 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "project-brain-cli"
-version = "1.2.0rc1"
+name = "project-brain-memory"
+version = "1.2.0"
 description = "Portable, branch-scoped project memory"
+readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = []
@@ -13,3 +14,8 @@ dependencies = []
 brain = "project_brain.cli:main"
 [tool.setuptools.package-data]
 project_brain = ["assets/*"]
+
+[project.urls]
+Homepage = "https://dborzouei.github.io/project-brain/"
+Repository = "https://github.com/dborzouei/project-brain"
+Issues = "https://github.com/dborzouei/project-brain/issues"

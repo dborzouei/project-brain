@@ -11,13 +11,13 @@
 ```sh
 git rev-parse HEAD
 python -m pip wheel . --no-deps -w dist
-uv tool install ./dist/project_brain_cli-1.2.0rc1-py3-none-any.whl
+uv tool install ./dist/project_brain_memory-1.2.0-py3-none-any.whl
 ```
 
 برای نصب کاملاً محلی می‌توان فایل wheel را با دستور زیر در محیط مجازی فعال نصب کرد.
 
 ```sh
-python -m pip install --no-index --no-deps ./dist/project_brain_cli-1.2.0rc1-py3-none-any.whl
+python -m pip install --no-index --no-deps ./dist/project_brain_memory-1.2.0-py3-none-any.whl
 ```
 
 برای ساخت آفلاین به setuptools نسخهٔ ۷۷ به بالا و wheel از قبل نصب‌شده و گزینه‌های `--no-build-isolation --no-index` نیاز داری. در مقصد اجرای معمولی وابستگی دیگری ندارد.
