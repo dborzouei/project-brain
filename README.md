@@ -1,20 +1,18 @@
 # Project Brain
 
-**Pick up a project in a fresh AI session without having to explain it all over again.**
+**Project memory for coding agents and the people who work with them.**
 
-Project Brain is a local CLI that keeps decisions, evidence, and unfinished work in your Git repository. A teammate can read the files, an AI agent can follow the same trail, and you can review changes to both the code and its rationale in one pull request.
+> “Didn’t we already try caching this?”
 
-[Quickstart](#quickstart) · [Walkthrough](#try-a-handoff-in-five-minutes) · [How it works](#how-it-works) · [Documentation](#documentation)
+You remember the test. You even remember which teammate ran it. What you can’t remember is why everyone agreed to drop the idea. It’s probably in a chat from three Fridays ago.
 
-## The problem
+Project Brain keeps that answer next to your code. It’s a small Python CLI that saves decisions, experiments and unfinished work as readable files. Keep them on your machine or share them through Git. A new agent can pick up the thread even if you’ve switched tools.
 
-A worker times out halfway through a CSV import. You ask a coding agent to add automatic retries. It looks like a small change.
+[Quickstart](#quickstart) · [Try a handoff](#try-a-handoff-in-five-minutes) · [How it works](#how-it-works) · [Documentation](#documentation)
 
-What the agent can't see is that someone tested this last week. The worker sometimes saves every row and then times out before acknowledging the job. A retry could duplicate the entire import. The test result is buried in a chat that nobody on the current branch has open.
+![Two branches of a search experiment, one testing an index and the other a cache](docs/images/branches.png)
 
-Project Brain gives that finding a permanent address. Link it to the request, record the proposed fix, and leave the next test in a checkpoint. The next session can start with the question that still needs answering.
-
-> What happens if two workers receive the same import ID at the same time?
+In this demo, the cache looked fine until someone edited a note. The next search returned the old text. Now the team has a much better question to ask. **How do we know when a cached result is still valid?**
 
 ## Quickstart
 
@@ -29,7 +27,7 @@ python -m pip install .
 brain --version
 ```
 
-If you prefer to install from source, run `uv tool install .` at the root of a checkout of this repository.
+For a standalone installation with uv, run `uv tool install .` at the root of a checkout of this repository.
 
 ### See the viewer first
 
@@ -39,9 +37,13 @@ Try the demo from any directory. You can explore the graph before you create any
 brain viewer --demo
 ```
 
-The demo opens a self-contained HTML page with fictional data. Follow two approaches to speeding up a search, one using an index and the other a cache. Select message `m5` as the first path, then compare it with `m8`. You can see where the paths diverged, which evidence they share, and what each approach led to.
+Click **Keep the index for now**, then **Pin first path**. Select **Check the version first** on the other branch and click **Compare paths**.
 
-The viewer interface is currently in Persian. Press `/` to search. On a machine without a browser, use `brain viewer --demo --no-open --output demo.html` with a new filename.
+![The comparison shows the last shared message and what each experiment uncovered](docs/images/compare.png)
+
+The two paths start with the same question. Below it you can follow the tests, see which assumption changed and find the decision that replaced it. Click a record to read the original note.
+
+The demo uses fictional data and runs offline. Press `/` to search. On a headless machine, save a copy with `brain viewer --demo --no-open --output demo.html`.
 
 ### Add Project Brain to your repository
 
@@ -65,7 +67,7 @@ To start a new session, give your agent access to the checkout and ask it to do 
 
 ## Try a handoff in five minutes
 
-Here's the CSV example in a fresh Orchard repository. These commands show what an agent following the project instructions would record. You can also run them yourself.
+A CSV import times out. Should the worker retry? Before writing the retry loop, leave the question and one observation for the next person. Run these commands in the Orchard project you just created.
 
 ### 1. Leave a question open
 
@@ -110,7 +112,7 @@ brain resume
 
 The request now has an answer. The design is still a proposal. Closing the conversation doesn't approve the change.
 
-The IDs above assume an empty project. Use the IDs your CLI prints. Commit the files you want to share and push them before switching machines.
+The IDs above assume an empty project. Use the IDs your CLI prints. For a handoff between machines, choose Git mode during setup and review the records before pushing.
 
 ## How it works
 
@@ -126,7 +128,7 @@ The starting point stays small. A session reads the current state and handoff, t
 
 ### Keep experiments separate
 
-A workstream gives a branch its own records, checkpoints, and handoff notes. After committing the Orchard example on `main`, try a new approach on a separate branch.
+A workstream gives a branch its own records, checkpoints, and handoff notes. With at least one code commit on `main`, try a new approach on a separate branch.
 
 ```sh
 git switch -c experiment/import-retries
@@ -184,7 +186,7 @@ The [publishing guide](docs/PUBLISH.md) shows how to prepare the list and review
 
 ## Documentation
 
-The [format specification](specification/FORMAT.md), and [changelog](CHANGELOG.md) are in English. The detailed guides below are in Persian.
+The [format specification](specification/FORMAT.md) and [changelog](CHANGELOG.md) are in English. The detailed guides below are in Persian.
 
 [Installation and migration](docs/INSTALL.md) · [CLI reference](docs/CLI.md) · [Daily workflow](docs/GUIDE.md) · [Conversation viewer](docs/VIEWER.md) · [Device handoff and recovery](docs/CONTINUITY.md)
 

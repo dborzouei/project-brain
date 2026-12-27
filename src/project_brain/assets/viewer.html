@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
-<title>نقشهٔ گفتگو | Project Brain</title>
+<title>Conversation map · Project Brain</title>
 <style>
 :root{--ink:#172b29;--sub:#556863;--line:#cbd5cf;--paper:#f0f4ee;--blue:#174bbc;--orange:#b84218;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:15px/1.82 "Vazirmatn","Noto Sans Arabic",Tahoma,sans-serif;background:white;display:flex;flex-direction:column;height:100dvh}
+body{margin:0;color:var(--ink);font:15px/1.82 "Segoe UI",Arial,Tahoma,sans-serif;background:white;display:flex;flex-direction:column;height:100dvh}
 button,select,input{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:0;min-width:0}
 button,select{cursor:pointer}
 button{min-height:40px;padding:4px 12px}
@@ -19,22 +19,22 @@ header,nav,.filters,.tools,.row,.meta,.bar,.legend,.foot,.pages,.brand,.reader,.
 header{padding:0 24px;min-height:74px;border-bottom:1px solid var(--line);gap:30px}
 .brand{gap:12px}
 .wordmark{font:700 19px/1.2 Arial,sans-serif;letter-spacing:-.7px;direction:ltr}
-#project{display:block;direction:ltr;unicode-bidi:isolate;font-size:12px;color:var(--sub);margin-top:3px;text-align:right}
+#project{display:block;direction:ltr;unicode-bidi:isolate;font-size:12px;color:var(--sub);margin-top:3px;text-align:left}
 nav{height:100%;gap:15px}
 nav button{height:100%;display:flex;align-items:center;gap:7px;font-size:15px;border-bottom:3px solid transparent;padding-top:7px}
 nav button.on{color:var(--blue);border-color:var(--blue);font-weight:bold}
-.search{display:flex;align-items:center;gap:9px;margin-right:auto;padding:6px 12px;width:clamp(245px,27vw,420px);background:#f2f5f4;border-radius:5px;color:var(--sub)}
+.search{display:flex;align-items:center;gap:9px;margin-left:auto;padding:6px 12px;width:clamp(245px,27vw,420px);background:#f2f5f4;border-radius:5px;color:var(--sub)}
 .search input{flex:1;outline:none;color:var(--ink)}
 .search:focus-within{outline:2px solid var(--blue)}
 kbd,.latin,.number{font:13px/1.5 "SFMono-Regular",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
 kbd{padding:0 6px;border:1px solid var(--line);border-radius:3px}
 #workspace{display:grid;grid-template-columns:clamp(320px,28vw,440px) minmax(0,1fr);flex:1;min-height:0}
-aside{grid-column:1;grid-row:1;border-left:1px solid var(--line);min-height:0;overflow:auto;padding:22px 24px 48px;overflow-wrap:anywhere;scrollbar-width:thin}
+aside{grid-column:1;grid-row:1;border-right:1px solid var(--line);min-height:0;overflow:auto;padding:22px 24px 48px;overflow-wrap:anywhere;scrollbar-width:thin}
 main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;background:var(--paper)}
 .filters{gap:12px;min-height:55px;padding:4px 20px;border-bottom:1px solid var(--line);font-size:14px}
 .filters select{max-width:29%;min-height:40px;text-overflow:ellipsis}
 .filters button{padding:4px 8px;display:flex;align-items:center;gap:6px}
-#clear{margin-right:auto}
+#clear{margin-left:auto}
 #openOnly.on{color:white;background:var(--ink);border-radius:4px}
 #stage{min-height:0;position:relative;flex:1;overflow:hidden}
 #map{display:block;position:absolute;inset:0;width:100%;height:100%;direction:ltr;touch-action:none;cursor:grab}
@@ -74,10 +74,10 @@ h3{margin:22px 0 6px;font-size:14px}
 .primary{color:white;background:var(--blue);border-color:var(--blue)}
 button.primary:hover:not(:disabled){background:#103784;color:white}
 .pin{font-size:13px;background:#eff4ff;padding:7px 10px;margin:12px 0;color:var(--blue)}
-.item{display:block;position:relative;margin:0;padding:10px 0 10px 23px;text-align:right;width:100%;border-top:1px solid #e0e5e2;font-size:14px;line-height:1.75}
+.item{display:block;position:relative;margin:0;padding:10px 23px 10px 0;text-align:left;width:100%;border-top:1px solid #e0e5e2;font-size:14px;line-height:1.75}
 .item small{font-size:11px;display:block;margin-top:3px}
-.item svg{position:absolute;left:2px;top:calc(50% - 9px);color:var(--sub)}
-.item .dot{margin-left:7px}
+.item svg{position:absolute;right:2px;top:calc(50% - 9px);color:var(--sub)}
+.item .dot{margin-right:7px}
 details{border-block:1px solid var(--line);margin:18px 0;padding:10px 0}
 details summary{font-size:14px;font-weight:bold;cursor:pointer}
 .body{margin:12px 0;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -127,32 +127,33 @@ dialog::backdrop{background:#152c2866}
  h2{font-size:20px}
  dialog{padding:15px}
 }
+.body,.summary,.item,h2{unicode-bidi:plaintext}
 </style>
 <body>
 <header>
 <div class="brand"><svg width="37" height="40" viewBox="0 0 36 40" fill="none" stroke="#174bbc" stroke-width="4"><path d="M27 37V14Q27 8 21 8H7M27 23L10 34"/><path d="M27 23L9 16" stroke="#b84218"/><circle cx="7" cy="8" r="4" fill="white"/><circle cx="8" cy="16" r="3" stroke="#b84218" fill="white"/><circle cx="9" cy="34" r="3" fill="white"/></svg><div><div class="wordmark">Project Brain</div><small id="project"></small></div></div>
-<nav aria-label="نما"><button id="tree">مسیر گفتگو</button><button id="net">شبکهٔ دانش</button></nav>
-<label class="search"><input id="query" type="search" aria-label="جست‌وجو" placeholder="جست‌وجو"><kbd>/</kbd></label>
+<nav aria-label="View"><button id="tree">Conversation</button><button id="net">Knowledge graph</button></nav>
+<label class="search"><input id="query" type="search" aria-label="Search" placeholder="Search"><kbd>/</kbd></label>
 </header>
 <div id="workspace">
 <main>
-<div class="filters"><select id="thread" aria-label="گفتگو"></select><select id="kind" aria-label="نوع سند"></select><button id="openOnly">کارهای باز</button><button id="clear" aria-label="بازنشانی"><span>بازنشانی</span></button></div>
+<div class="filters"><select id="thread" aria-label="Thread"></select><select id="kind" aria-label="Record type"></select><button id="openOnly">Open items</button><button id="clear" aria-label="Reset"><span>Reset</span></button></div>
 <div class="caption"><h1 id="heading"></h1><span id="counts"></span></div>
 <div id="stage">
-<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="نقشهٔ تعاملی"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#72867e"/></marker></defs><g id="scene"></g></svg>
-<div id="focusBox">نتیجه‌ای پیدا نشد. جست‌وجو یا فیلترها را تغییر بده.</div>
-<div class="tools"><button id="minus" aria-label="کوچک کردن"></button><span id="zoomLevel" class="number"></span><button id="plus" aria-label="بزرگ کردن"></button><button id="fit" aria-label="نمای کامل" title="نمای کامل"></button></div>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive map"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#72867e"/></marker></defs><g id="scene"></g></svg>
+<div id="focusBox">No results. Try a different search or clear the filters.</div>
+<div class="tools"><button id="minus" aria-label="Zoom out"></button><span id="zoomLevel" class="number"></span><button id="plus" aria-label="Zoom in"></button><button id="fit" aria-label="Fit to view" title="Fit to view"></button></div>
 </div>
-<div class="foot"><div class="legend" id="legend"></div><div class="pages"><button id="prev" aria-label="صفحهٔ قبل"></button><span id="info"></span><button id="next" aria-label="صفحهٔ بعد"></button></div></div>
+<div class="foot"><div class="legend" id="legend"></div><div class="pages"><button id="prev" aria-label="Previous page"></button><span id="info"></span><button id="next" aria-label="Next page"></button></div></div>
 </main>
-<aside id="panel" aria-label="جزئیات"></aside>
+<aside id="panel" aria-label="Details"></aside>
 </div>
-<dialog id="compare"><div class="bar"><h2>مقایسهٔ دو مسیر</h2><button id="close">بستن</button></div><div id="report"></div></dialog>
+<dialog id="compare"><div class="bar"><h2>Compare paths</h2><button id="close">Close</button></div><div id="report"></div></dialog>
 <script type="application/json" id="data">__GRAPH_DATA__</script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),M=D.messages,R=D.records,ms=Object.values(M),rs=Object.values(R),nodes=new Map(),edges=[],near=new Map(),labels={user:'کاربر',assistant:'دستیار',DEC:'تصمیم',HYP:'فرضیه',EXP:'آزمایش',FND:'یافته',EVD:'شاهد',COR:'اصلاح',DISC:'بحث',SES:'جلسه',TSK:'اقدام',CP:'نقطهٔ ثبت',REF:'منبع',QUE:'پرسش',IDE:'ایده',FAIL:'شکست',CONF:'تعارض'},colors={user:'#174bbc',assistant:'#08735b',DEC:'#af5412',HYP:'#834682',EXP:'#016f88',FND:'#307630',EVD:'#427d50',COR:'#b12648',CONF:'#af1e36',FAIL:'#af1e36'},events={root:'آغاز',unknown:'والد نامعلوم',fork:'انشعاب',continue:'ادامهٔ ترد',reply:'پاسخ'},relations={source:'منبع',related:'مرتبط',promotes:'ارتقای تصمیم',supersedes:'جایگزینی',conflicts:'تعارض',evidence:'شاهد',record:'سند پیام',parent:'والد'},status={open:'باز',disputed:'اختلاف',closed:'بسته',accepted:'مصوب',proposed:'پیشنهادی',recorded:'ثبت‌شده',observed:'مشاهده',superseded:'منسوخ',hypothesis:'فرضیه',simulated:'شبیه‌سازی',verbatim:'متن اصلی',redacted:'پالایش‌شده',summary:'خلاصه',draft:'پیش‌نویس'};
-const fa=n=>n.toLocaleString('fa-IR'),kind=n=>n.role||n.kind,title=n=>n.summary||n.title,color=n=>colors[kind(n)]||'#607772',norm=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]/g,''),trim=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),M=D.messages,R=D.records,ms=Object.values(M),rs=Object.values(R),nodes=new Map(),edges=[],near=new Map(),labels={user:'User',assistant:'Assistant',DEC:'Decision',HYP:'Hypothesis',EXP:'Experiment',FND:'Finding',EVD:'Evidence',COR:'Correction',DISC:'Discussion',SES:'Session',TSK:'Task',CP:'Checkpoint',REF:'Reference',QUE:'Question',IDE:'Idea',FAIL:'Failure',CONF:'Conflict'},colors={user:'#174bbc',assistant:'#08735b',DEC:'#af5412',HYP:'#834682',EXP:'#016f88',FND:'#307630',EVD:'#427d50',COR:'#b12648',CONF:'#af1e36',FAIL:'#af1e36'},events={root:'Start',unknown:'Unknown parent',fork:'Fork',continue:'Continuation',reply:'Reply'},relations={source:'Reference',related:'Related',promotes:'Promotion',supersedes:'Supersedes',conflicts:'Conflict',evidence:'Evidence',record:'Message record',parent:'Parent'},status={open:'Open',disputed:'Disputed',closed:'Closed',accepted:'Accepted',proposed:'Proposed',recorded:'Recorded',observed:'Observed',superseded:'Superseded',hypothesis:'Hypothesis',simulated:'Simulated',verbatim:'Verbatim',redacted:'Redacted',summary:'Summary',draft:'Draft'};
+const fa=n=>n.toLocaleString('en-US'),kind=n=>n.role||n.kind,title=n=>n.summary||n.title,color=n=>colors[kind(n)]||'#607772',norm=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]/g,''),trim=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
 const ids=arr=>arr.map(n=>n.id),lookup=id=>nodes.get(id),msg=id=>Object.hasOwn(M,id),kid=new Map(),done=new Set(),replaced=new Set();
 for(const n of [...ms,...rs]){nodes.set(n.id,n);near.set(n.id,[]);kid.set(n.id,[])}
 function edge(a,b,k){if(!nodes.has(a)||!nodes.has(b))return;edges.push({a,b,k});near.get(a).push([b,k,true]);near.get(b).push([a,k,false])}
@@ -176,10 +177,10 @@ function svg(tag,attr,par){let e=document.createElementNS('http://www.w3.org/200
 function btn(t,fn,cls=''){let b=el('button',t,cls);b.onclick=fn;return b}
 function option(id,v,t){let o=el('option',t);o.value=v;$(id).append(o)}
 const threadKey=n=>n.scope+'/'+n.thread;
-option('thread','','همهٔ تردها');for(let t of new Set(ms.map(threadKey)))option('thread',t,t)
-option('kind','','همهٔ انواع');for(let t of new Set([...nodes.values()].map(kind)))option('kind',t,labels[t]||t)
-$('project').textContent=D.name+'  /  '+D.scope+ (D.demo?'  •  نمونهٔ ساختگی':'  •  نسخهٔ محلی');
-$('counts').textContent=fa(ms.length)+' پیام  ·  '+fa(rs.length)+' سند  ·  '+fa(ms.filter(x=>x.event==='fork').length)+' انشعاب';
+option('thread','','All threads');for(let t of new Set(ms.map(threadKey)))option('thread',t,t)
+option('kind','','All types');for(let t of new Set([...nodes.values()].map(kind)))option('kind',t,labels[t]||t)
+$('project').textContent=D.name+(D.demo?'  •  Demo':'  /  '+D.scope+'  •  Local snapshot');
+$('counts').textContent=fa(ms.length)+' messages  ·  '+fa(rs.length)+' records  ·  '+fa(ms.filter(x=>x.event==='fork').length)+' fork'+(ms.filter(x=>x.event==='fork').length===1?'':'s');
 let tree=!!ms.length,selected=null,pin=null,only=false,view=[],positions=new Map(),scale=1,tx=0,ty=0,bounds=[],drag=null,anchor=null;
 const map=$('map'),scene=$('scene'),panel=$('panel');
 const strokes={
@@ -210,7 +211,7 @@ function item(id,prefix=''){
 function list(box,heading,L){
  if(!L.length)return;
  box.append(el('h3',heading+' ('+fa(L.length)+')'));
- const more=btn('نمایش بیشتر',append,'more');
+ const more=btn('Show more',append,'more');
  let i=0;
  function append(){
   more.remove();
@@ -240,23 +241,23 @@ function move(step){
 function detail(){
  panel.replaceChildren();
  const n=lookup(selected);
- if(!n){panel.append(el('h2','چیزی برای نمایش نیست'),el('p','یک عبارت کوتاه‌تر یا نوع دیگری از سند را انتخاب کن.','summary'));return}
+ if(!n){panel.append(el('h2','Nothing here yet'),el('p','Try a shorter search or another record type.','summary'));return}
  const i=ordered.indexOf(n),head=el('div','','reader'),nav=el('div','','nav');
- for(const [k,step,label] of [['next',-1,'مورد قبلی'],['prev',1,'مورد بعدی']]){
+ for(const [k,step,label] of [['prev',-1,'Previous item'],['next',1,'Next item']]){
   const b=btn('',()=>move(step));b.append(icon(k));b.disabled=!ordered[i+step];b.setAttribute('aria-label',label);nav.append(b)
  }
  head.append(el('span',n.id,'latin'),nav);
  let meta=el('div','','meta');
  meta.append(el('strong',labels[kind(n)]),el('span',state(n)));
  if(n.role)meta.append(el('span',events[n.event]));
- if(open(n)&&n.status!=='open')meta.append(el('span','باز'));
+ if(open(n)&&n.status!=='open')meta.append(el('span','Open'));
  panel.append(head,meta,el('h2',title(n)));
  panel.append(el('p',n.role?n.thread:n.actor+' · '+n.date+' · '+n.scope,'summary'));
  if(n.role){
   const row=el('div','','row');
-  if(pin)panel.append(el('div','مسیر اول · '+title(lookup(pin)),'pin'));
-  if(pin&&pin!==n.id)row.append(btn('مقایسه با مسیر اول',compareNow,'primary'));
-  row.append(btn(pin===n.id?'لغو انتخاب مسیر':'انتخاب مسیر اول',()=>{
+  if(pin)panel.append(el('div','First path · '+title(lookup(pin)),'pin'));
+  if(pin&&pin!==n.id)row.append(btn('Compare paths',compareNow,'primary'));
+  row.append(btn(pin===n.id?'Unpin path':'Pin first path',()=>{
    pin=pin===n.id?null:n.id;paint();detail()
   },pin?'action':'primary'));
   panel.append(row)
@@ -264,36 +265,36 @@ function detail(){
  const d=el('details');
  const body=n.text||n.body;
  d.open=body.length<350;
- d.append(el('summary',n.role?'متن پیام':'متن سند'),el('div',body,'body'),el('small',n.origin||n.path||''));
+ d.append(el('summary',n.role?'Message text':'Record text'),el('div',body,'body'),el('small',n.origin||n.path||''));
  panel.append(d);
  if(n.role){
-  if(n.parent)list(panel,'پیام والد',[n.parent]);
-  list(panel,'ادامه‌ها',kid.get(n.id));
-  if(n.parent&&kid.get(n.parent).length>1)list(panel,'مسیرهای موازی',kid.get(n.parent).filter(x=>x!==n.id));
-  list(panel,'اسناد مرتبط',[...recordsFor([n.id])])
+  if(n.parent)list(panel,'Parent message',[n.parent]);
+  list(panel,'Replies',kid.get(n.id));
+  if(n.parent&&kid.get(n.parent).length>1)list(panel,'Other branches',kid.get(n.parent).filter(x=>x!==n.id));
+  list(panel,'Linked records',[...recordsFor([n.id])])
  }else{
   let by=new Map();
   for(const [id,k,out] of near.get(n.id)){
-   const key=(out?'ارجاع به ':'ارجاع از ')+relations[k];
+   const key=(out?'Links to · ':'Links from · ')+relations[k];
    if(!by.has(key))by.set(key,[]);
    by.get(key).push(id)
   }
   for(const [k,L] of by)list(panel,k,L)
  }
- if(view.length>1)list(panel,'بقیهٔ این نما',ids(view).filter(x=>x!==n.id));
+ if(view.length>1)list(panel,'Also in this view',ids(view).filter(x=>x!==n.id));
  panel.scrollTop=0
 }
 function compareNow(){
  if(!pin||pin===selected)return;
  const a=path(pin),b=path(selected);let i=0;while(i<a.length&&a[i]===b[i])i++;
  const A=recordsFor(a.slice(i)),B=recordsFor(b.slice(i)),same=[...A].filter(k=>B.has(k)),box=$('report');box.replaceChildren();
- box.append(el('h3','آخرین پیام مشترک'));if(i)box.append(item(a[i-1]));else box.append(el('p','پیام مشترک ثبت نشده است.'));
- list(box,'اسناد مشترک پس از جدایی',same);
- const cols=el('div','','cols');for(const [label,p,S] of [['مسیر اول',a,A],['مسیر دوم',b,B]]){
+ box.append(el('h3','Last shared message'));if(i)box.append(item(a[i-1]));else box.append(el('p','No shared message on record.'));
+ list(box,'Shared records after the fork',same);
+ const cols=el('div','','cols');for(const [label,p,S] of [['First path',a,A],['Second path',b,B]]){
  let col=el('div');col.append(el('h3',label+' · '+title(lookup(p.at(-1)))));
- list(col,'پیام‌ها',p.slice(i));list(col,'تصمیم‌های مسیر',[...recordsFor(p)].filter(k=>lookup(k).kind==='DEC'));
- list(col,'موارد باز',[...S].filter(k=>open(lookup(k))));list(col,'اصلاح و تغییر نظر',[...S].filter(k=>lookup(k).kind==='COR'||lookup(k).links.supersedes?.length));
- list(col,'فرضیه‌ها، آزمایش‌ها و یافته‌ها',[...S].filter(k=>['HYP','EXP','FND','EVD'].includes(lookup(k).kind)));cols.append(col)}
+ list(col,'Messages',p.slice(i));list(col,'Decisions',[...recordsFor(p)].filter(k=>lookup(k).kind==='DEC'));
+ list(col,'Open questions',[...S].filter(k=>open(lookup(k))));list(col,'Corrections',[...S].filter(k=>lookup(k).kind==='COR'||lookup(k).links.supersedes?.length));
+ list(col,'Experiments and evidence',[...S].filter(k=>['HYP','EXP','FND','EVD'].includes(lookup(k).kind)));cols.append(col)}
  box.append(cols);$('compare').showModal()
 }
 function placeGraph(){
@@ -375,10 +376,10 @@ function paint(){
   if(tree){
    const left=21-width;
    svg('rect',{x:left,y:-30,width:width-1,height:60,rx:5,fill:sel?'#fff': 'transparent',stroke:sel?p.c:'none','stroke-width':1.7},g);
-   const tag=svg('text',{x:-25,y:-7,'text-anchor':'start',direction:'rtl',class:'note'},g);
+   const tag=svg('text',{x:left+10,y:-7,'text-anchor':'start',direction:'ltr',class:'note'},g);
    tag.textContent=labels[n.role]+(['fork','continue'].includes(n.event)?' · '+events[n.event]:'');
    tag.style.fill=p.c;
-   const text=svg('text',{x:-25,y:16,'text-anchor':'start',direction:'rtl'},g);
+   const text=svg('text',{x:left+10,y:16,'text-anchor':'start',direction:'ltr'},g);
    text.style.fontWeight=sel?'700':'500';
    const full=title(n),limit=width-55;
    text.textContent=trim(full,50);
@@ -390,7 +391,7 @@ function paint(){
     const space=full.lastIndexOf(' ',at);
     if(space>at/2)at=space;
     text.textContent=full.slice(0,at);
-    const second=svg('tspan',{x:-25,dy:18},text);
+    const second=svg('tspan',{x:left+10,dy:18},text);
     const rest=full.slice(at).trimStart();
     let end=Math.min(50,rest.length);
     second.textContent=trim(rest,end);
@@ -407,7 +408,7 @@ function paint(){
    if(sel||open(n))svg('circle',{r:sel?19:16,fill:'none',stroke:sel?ink:rust,'stroke-dasharray':sel?'none':'3 3'},g);
    svg('circle',{r:sel?12:Math.min(13,6+near.get(n.id).length),fill:color(n),stroke:'white','stroke-width':2,class:'station'},g);
    if(sel||adjacent.has(n.id)||view.length<24){
-    const text=svg('text',{'text-anchor':'middle',y:32,direction:'rtl',class:'netText'},g);
+    const text=svg('text',{'text-anchor':'middle',y:32,direction:'ltr',class:'netText'},g);
     text.textContent=trim(title(n),21)
    }
   }
@@ -443,9 +444,9 @@ function render(keepPage=false){
  for(const [id,on] of [['tree',tree],['net',!tree],['openOnly',only]]){
   $(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',String(on))
  }
- $('heading').textContent=tree?'شاخه‌های گفتگو':'ارتباط اسناد و پیام‌ها';
+ $('heading').textContent=tree?'Conversation branches':'Messages and records';
  $('focusBox').style.display=view.length?'none':'block';
- $('info').textContent=allCount>pageSize?fa(page+1)+' / '+fa(Math.ceil(allCount/pageSize)):fa(allCount)+(tree?' پیام':' گره');
+ $('info').textContent=allCount>pageSize?fa(page+1)+' / '+fa(Math.ceil(allCount/pageSize)):fa(allCount)+(tree?' messages':' nodes');
  $('next').hidden=$('prev').hidden=allCount<=pageSize;
  $('next').disabled=start+pageSize>=allCount;$('prev').disabled=!page;
  positions.clear();
@@ -455,7 +456,7 @@ function render(keepPage=false){
  bounds=view.length?[x-(tree?w-14:94),y-37,Math.max(...xs)-x+(tree?w+14:188),Math.max(...ys)-y+82]:[];
  $('legend').replaceChildren();
  if(tree){
-  for(const [label,c] of [['کاربر',ink],['دستیار','transparent'],['انشعاب',rust]]){
+  for(const [label,c] of [['User',ink],['Assistant','transparent'],['Fork',rust]]){
    const tag=el('span',label),d=dot(c);d.style.border='2px solid '+(c==='transparent'?ink:c);tag.prepend(d);$('legend').append(tag)
   }
  }else for(const key of ['user','assistant','DEC','HYP','EXP','EVD','COR']){

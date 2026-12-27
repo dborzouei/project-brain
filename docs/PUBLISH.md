@@ -10,7 +10,7 @@ Read each file you intend to share, including examples, test fixtures and workfl
 python -c "import hashlib,json,pathlib; p=pathlib.Path('README.md'); data=p.read_bytes().replace(b'\\r\\n',b'\\n'); f=open('.brain-publish.json','x'); json.dump([dict(source=p.name,sha256=hashlib.sha256(data).hexdigest())],f,indent=2); f.close()"
 ```
 
-Add one object per file. The optional `target` field changes its relative path in the output. Use forward slashes and UTF-8 text. Hashes use LF line endings. Commit the reviewed manifest in the development repository. Review any change to a digest alongside the file diff.
+Add one object per file. The optional `target` field changes its relative path in the output. Use forward slashes and UTF-8 text. Hashes use LF line endings. To include a reviewed PNG screenshot, set `"format": "png"`, keep the original path and hash its raw bytes. Check the image and strip metadata before approving it. Commit the reviewed manifest in the development repository. Review any change to a digest alongside the file diff.
 
 ## Verify and export
 

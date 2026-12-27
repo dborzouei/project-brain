@@ -795,7 +795,7 @@ def build_parser():
     archive.arguments(sub)
     from . import viewer
     viewer.arguments(sub)
-    p = sub.add_parser("publish", help="Review or export an approved text snapshot")
+    p = sub.add_parser("publish", help="Review or export an approved snapshot")
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--dry-run", action="store_true", help="List approved paths and hashes")
     group.add_argument("--audit", action="store_true", help="Verify the publication manifest")
