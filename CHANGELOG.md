@@ -2,6 +2,8 @@
 
 ## 1.2.0rc1
 
+Explore the English viewer with a search experiment. Export explicitly approved PNG screenshots.
+
 Choose local or Git memory at installation. Preview, verify and export reviewed snapshots without Git history. Run the viewer demo before initialization. Add the MIT license.
 
 ## 1.1.0

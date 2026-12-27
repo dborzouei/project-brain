@@ -1,6 +1,6 @@
 {
   "demo": true,
-  "name": "آزمایشگاه جست‌وجو",
+  "name": "Search lab",
   "scope": "demo",
   "messages": {
     "m1": {
@@ -11,9 +11,9 @@
       "role": "user",
       "event": "root",
       "record": "SES-m1",
-      "summary": "چطور جست‌وجو را سریع‌تر کنیم؟",
-      "text": "در یک مخزن بزرگ جست‌وجو کند است. چه مسیری را امتحان کنیم؟",
-      "origin": "سناریوی نمایشی",
+      "summary": "Why is search so slow?",
+      "text": "It takes seconds to find a single note. What should we try first?",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m2": {
@@ -24,9 +24,9 @@
       "role": "assistant",
       "event": "reply",
       "record": "DISC-m2",
-      "summary": "دو راه برای کاهش زمان پاسخ",
-      "text": "یک گروه نمایهٔ محلی بسازد و گروه دیگر از حافظهٔ موقت استفاده کند.",
-      "origin": "سناریوی نمایشی",
+      "summary": "Index or cache?",
+      "text": "We could index the notes once or remember the answers to common queries.",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m3": {
@@ -37,9 +37,9 @@
       "role": "user",
       "event": "reply",
       "record": "SES-m3",
-      "summary": "مسیر اول • نمایهٔ محلی",
-      "text": "ابتدا زمان ساخت و امکان بازسازی نمایه را اندازه بگیر.",
-      "origin": "سناریوی نمایشی",
+      "summary": "Build a local index",
+      "text": "If we delete the index, can we get exactly the same results back?",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m4": {
@@ -50,9 +50,9 @@
       "role": "assistant",
       "event": "reply",
       "record": "DISC-m4",
-      "summary": "آزمون بازسازی نمایه",
-      "text": "نمایه پس از حذف با همان محتوا بازسازی شد.",
-      "origin": "سناریوی نمایشی",
+      "summary": "The rebuild worked",
+      "text": "I deleted the index and rebuilt it. The same notes came back in the same order.",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m5": {
@@ -63,9 +63,9 @@
       "role": "user",
       "event": "continue",
       "record": "SES-m5",
-      "summary": "پذیرش مشروط نمایه",
-      "text": "تا بررسی مسیر دوم، نمایه را گزینهٔ اصلی قرار می‌دهیم.",
-      "origin": "سناریوی نمایشی",
+      "summary": "Keep the index for now",
+      "text": "The index looks promising. Let’s see how the cache handles edits before we decide.",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m6": {
@@ -76,9 +76,9 @@
       "role": "user",
       "event": "fork",
       "record": "SES-m6",
-      "summary": "مسیر دوم • حافظهٔ موقت",
-      "text": "برای پرسش‌های پرتکرار، نتیجه را موقتاً نگه داریم.",
-      "origin": "سناریوی نمایشی",
+      "summary": "Cache repeat searches",
+      "text": "What if we just keep the results of the last few queries?",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m7": {
@@ -89,9 +89,9 @@
       "role": "assistant",
       "event": "reply",
       "record": "DISC-m7",
-      "summary": "آزمون کهنگی نتایج",
-      "text": "با تغییر یک سند، پاسخ پیشین دیگر معتبر نبود. پیشنهاد اولیه را اصلاح می‌کنم.",
-      "origin": "سناریوی نمایشی",
+      "summary": "An edit exposed stale results",
+      "text": "I changed a note and ran the same search. The cache still showed the old text.",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m8": {
@@ -102,9 +102,9 @@
       "role": "user",
       "event": "reply",
       "record": "SES-m8",
-      "summary": "تصمیم جدید دربارهٔ کش",
-      "text": "کش فقط با کنترل نسخهٔ سند مجاز باشد.",
-      "origin": "سناریوی نمایشی",
+      "summary": "Check the version first",
+      "text": "Only reuse an answer if the source version still matches.",
+      "origin": "Fictional example",
       "mode": "verbatim"
     },
     "m9": {
@@ -115,9 +115,9 @@
       "role": "assistant",
       "event": "continue",
       "record": "DISC-m9",
-      "summary": "جمع‌بندی دو آزمایش",
-      "text": "هر دو مسیر به بررسی نسخهٔ داده نیاز دارند.",
-      "origin": "سناریوی نمایشی",
+      "summary": "What both trials missed",
+      "text": "Both paths need a way to tell when the source has changed.",
+      "origin": "Fictional example",
       "mode": "verbatim"
     }
   },
@@ -125,9 +125,9 @@
     "SES-m1": {
       "id": "SES-m1",
       "kind": "SES",
-      "actor": "کاربر",
-      "title": "چطور جست‌وجو را سریع‌تر کنیم؟",
-      "body": "در یک مخزن بزرگ جست‌وجو کند است. چه مسیری را امتحان کنیم؟",
+      "actor": "User",
+      "title": "Why is search so slow?",
+      "body": "It takes seconds to find a single note. What should we try first?",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -137,9 +137,9 @@
     "DISC-m2": {
       "id": "DISC-m2",
       "kind": "DISC",
-      "actor": "دستیار",
-      "title": "دو راه برای کاهش زمان پاسخ",
-      "body": "یک گروه نمایهٔ محلی بسازد و گروه دیگر از حافظهٔ موقت استفاده کند.",
+      "actor": "Assistant",
+      "title": "Index or cache?",
+      "body": "We could index the notes once or remember the answers to common queries.",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -149,9 +149,9 @@
     "SES-m3": {
       "id": "SES-m3",
       "kind": "SES",
-      "actor": "کاربر",
-      "title": "مسیر اول • نمایهٔ محلی",
-      "body": "ابتدا زمان ساخت و امکان بازسازی نمایه را اندازه بگیر.",
+      "actor": "User",
+      "title": "Build a local index",
+      "body": "If we delete the index, can we get exactly the same results back?",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -161,9 +161,9 @@
     "DISC-m4": {
       "id": "DISC-m4",
       "kind": "DISC",
-      "actor": "دستیار",
-      "title": "آزمون بازسازی نمایه",
-      "body": "نمایه پس از حذف با همان محتوا بازسازی شد.",
+      "actor": "Assistant",
+      "title": "The rebuild worked",
+      "body": "I deleted the index and rebuilt it. The same notes came back in the same order.",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -173,9 +173,9 @@
     "SES-m5": {
       "id": "SES-m5",
       "kind": "SES",
-      "actor": "کاربر",
-      "title": "پذیرش مشروط نمایه",
-      "body": "تا بررسی مسیر دوم، نمایه را گزینهٔ اصلی قرار می‌دهیم.",
+      "actor": "User",
+      "title": "Keep the index for now",
+      "body": "The index looks promising. Let’s see how the cache handles edits before we decide.",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -185,9 +185,9 @@
     "SES-m6": {
       "id": "SES-m6",
       "kind": "SES",
-      "actor": "کاربر",
-      "title": "مسیر دوم • حافظهٔ موقت",
-      "body": "برای پرسش‌های پرتکرار، نتیجه را موقتاً نگه داریم.",
+      "actor": "User",
+      "title": "Cache repeat searches",
+      "body": "What if we just keep the results of the last few queries?",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -197,9 +197,9 @@
     "DISC-m7": {
       "id": "DISC-m7",
       "kind": "DISC",
-      "actor": "دستیار",
-      "title": "آزمون کهنگی نتایج",
-      "body": "با تغییر یک سند، پاسخ پیشین دیگر معتبر نبود. پیشنهاد اولیه را اصلاح می‌کنم.",
+      "actor": "Assistant",
+      "title": "An edit exposed stale results",
+      "body": "I changed a note and ran the same search. The cache still showed the old text.",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -209,9 +209,9 @@
     "SES-m8": {
       "id": "SES-m8",
       "kind": "SES",
-      "actor": "کاربر",
-      "title": "تصمیم جدید دربارهٔ کش",
-      "body": "کش فقط با کنترل نسخهٔ سند مجاز باشد.",
+      "actor": "User",
+      "title": "Check the version first",
+      "body": "Only reuse an answer if the source version still matches.",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -221,9 +221,9 @@
     "DISC-m9": {
       "id": "DISC-m9",
       "kind": "DISC",
-      "actor": "دستیار",
-      "title": "جمع‌بندی دو آزمایش",
-      "body": "هر دو مسیر به بررسی نسخهٔ داده نیاز دارند.",
+      "actor": "Assistant",
+      "title": "What both trials missed",
+      "body": "Both paths need a way to tell when the source has changed.",
       "links": {},
       "date": "2026-12-25",
       "scope": "demo",
@@ -233,9 +233,9 @@
     "HYP-1": {
       "id": "HYP-1",
       "kind": "HYP",
-      "actor": "گروه",
-      "title": "نمایهٔ محلی زمان جست‌وجو را کم می‌کند",
-      "body": "نمایهٔ محلی زمان جست‌وجو را کم می‌کند",
+      "actor": "Team",
+      "title": "An index could speed up search",
+      "body": "An index could speed up search",
       "links": {
         "source": [
           "SES-m3"
@@ -249,9 +249,9 @@
     "EXP-1": {
       "id": "EXP-1",
       "kind": "EXP",
-      "actor": "گروه",
-      "title": "بازتولید نمایه",
-      "body": "بازتولید نمایه",
+      "actor": "Team",
+      "title": "Rebuild the index",
+      "body": "Rebuild the index",
       "links": {
         "source": [
           "DISC-m4"
@@ -268,9 +268,9 @@
     "DEC-1": {
       "id": "DEC-1",
       "kind": "DEC",
-      "actor": "کاربر",
-      "title": "انتخاب نمایهٔ بازسازی‌پذیر",
-      "body": "انتخاب نمایهٔ بازسازی‌پذیر",
+      "actor": "User",
+      "title": "Prefer a rebuildable index",
+      "body": "Prefer a rebuildable index",
       "links": {
         "source": [
           "SES-m5"
@@ -284,9 +284,9 @@
     "DEC-2": {
       "id": "DEC-2",
       "kind": "DEC",
-      "actor": "دستیار",
-      "title": "ذخیرهٔ پاسخ بدون قید نسخه",
-      "body": "ذخیرهٔ پاسخ بدون قید نسخه",
+      "actor": "Assistant",
+      "title": "Cache results without checking for edits",
+      "body": "Cache results without checking for edits",
       "links": {
         "source": [
           "SES-m6"
@@ -300,9 +300,9 @@
     "EXP-2": {
       "id": "EXP-2",
       "kind": "EXP",
-      "actor": "گروه",
-      "title": "مقایسهٔ پاسخ قبل و بعد از ویرایش",
-      "body": "مقایسهٔ پاسخ قبل و بعد از ویرایش",
+      "actor": "Team",
+      "title": "Search before and after an edit",
+      "body": "Search before and after an edit",
       "links": {
         "source": [
           "DISC-m7"
@@ -316,9 +316,9 @@
     "COR-1": {
       "id": "COR-1",
       "kind": "COR",
-      "actor": "دستیار",
-      "title": "اصلاح فرض اعتبار همیشگی پاسخ",
-      "body": "اصلاح فرض اعتبار همیشگی پاسخ",
+      "actor": "Assistant",
+      "title": "A cached result can go stale",
+      "body": "A cached result can go stale",
       "links": {
         "source": [
           "DISC-m7"
@@ -335,9 +335,9 @@
     "DEC-3": {
       "id": "DEC-3",
       "kind": "DEC",
-      "actor": "کاربر",
-      "title": "نیاز به کنترل نسخهٔ کش",
-      "body": "نیاز به کنترل نسخهٔ کش",
+      "actor": "User",
+      "title": "Check the version before reusing a result",
+      "body": "Check the version before reusing a result",
       "links": {
         "source": [
           "SES-m8"
@@ -354,9 +354,9 @@
     "QUE-1": {
       "id": "QUE-1",
       "kind": "QUE",
-      "actor": "گروه",
-      "title": "حداکثر عمر مجاز کش چقدر است؟",
-      "body": "حداکثر عمر مجاز کش چقدر است؟",
+      "actor": "Team",
+      "title": "How long can we keep a cached result?",
+      "body": "How long can we keep a cached result?",
       "links": {
         "source": [
           "SES-m8"
@@ -370,9 +370,9 @@
     "FND-1": {
       "id": "FND-1",
       "kind": "FND",
-      "actor": "گروه",
-      "title": "هر دو مسیر به نسخهٔ داده نیاز دارند",
-      "body": "هر دو مسیر به نسخهٔ داده نیاز دارند",
+      "actor": "Team",
+      "title": "Both approaches need a source version",
+      "body": "Both approaches need a source version",
       "links": {
         "source": [
           "SES-m5",

@@ -81,3 +81,17 @@ class Privacy(unittest.TestCase):
         for dest in ("../escape", "/absolute", "a\\b", "dir/.git/HEAD"):
             self.approve("src", dest=dest)
             self.cli("publish", "--audit", fail=True)
+
+    def test_png_is_opt_in_and_preserves_bytes(self):
+        data = b"\x89PNG\r\n\x1a\n\x00"
+        (self.root / "demo.png").write_bytes(data)
+        self.approve("demo.png", data, "demo.png")
+        self.cli("publish", "--audit", fail=True)
+        manifest = self.root / ".brain-publish.json"
+        row = json.loads(manifest.read_text())[0]
+        manifest.write_text(json.dumps([dict(row, format="png")]))
+        out = self.root.parent / "out"
+        self.cli("publish", "--export", str(out))
+        self.assertEqual((out / "demo.png").read_bytes(), data)
+        (self.root / "demo.png").write_bytes(data + b"x")
+        self.cli("publish", "--audit", fail=True)

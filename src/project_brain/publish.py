@@ -1,4 +1,4 @@
-"""Build a standalone UTF-8 snapshot without copying a Git history."""
+"""Build a standalone snapshot without copying a Git history."""
 import hashlib
 import json
 import re
@@ -37,13 +37,17 @@ def snapshot():
         if key in seen or any(p.is_symlink() for p in (src, *src.parents)) or not src.is_file():
             raise ValueError(f"Duplicate target or unsafe source: {src}")
         seen.add(key)
-        data = src.read_bytes().replace(b"\r\n", b"\n")
+        raw = src.read_bytes()
+        image = row.get("format") == "png"
+        if image and (src != dest or src.suffix != ".png" or not raw.startswith(b"\x89PNG\r\n\x1a\n")):
+            raise ValueError(f"Expected a PNG at its original path: {src}")
+        data = raw if image else raw.replace(b"\r\n", b"\n")
         digest = hashlib.sha256(data).hexdigest()
         if digest != row["sha256"]:
             raise ValueError(f"Review changed file: {src}")
-        if b"\0" in data or re.search(
+        if (not image and b"\0" in data) or re.search(
             r"-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_[\w]{30,}|gh[pousr]_[\w]{30,}|sk-[\w-]{30,}",
-            data.decode("utf-8")
+            data.decode("latin1" if image else "utf-8")
         ):
             raise ValueError(f"Potential secret or binary: {src}")
         result[dest] = data
